@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Register</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:sans-serif;
+    }
+
+    body{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      background:#e4ebf5;
+    }
+
+    .container{
+      position:relative;
+      width:800px;
+      height:500px;
+      background:#fff;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Panel biru bulat */
+    .overlay{
+      position:absolute;
+      top:0;
+      left:0;
+      width:50%;
+      height:100%;
+      background:#4c7ef3;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px;
+      transition:1s ease-in-out;
+      border-radius:0 100px 100px 0; /* efek bulat seperti contoh */
+      z-index:2;
+    }
+
+    .overlay h2{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .overlay p{
+      font-size:14px;
+      margin-bottom:20px;
+    }
+
+    .overlay button{
+      padding:10px 25px;
+      background:transparent;
+      border:2px solid #fff;
+      border-radius:5px;
+      color:#fff;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .overlay button:hover{
+      background:#fff;
+      color:#4c7ef3;
+    }
+
+    /* Form container */
+    .form-box{
+      position:absolute;
+      top:0;
+      right:0;
+      width:50%;
+      height:100%;
+      background:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      text-align:center;
+      transition:1s ease-in-out;
+      z-index:1;
+    }
+
+    .form-box h2{
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .form-box input, .form-box button{
+      width:80%;
+      margin:10px 0;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    .form-box button{
+      background:#4c7ef3;
+      color:#fff;
+      border:none;
+      cursor:pointer;
+      font-weight:bold;
+      transition:.3s;
+    }
+
+    .form-box button:hover{
+      background:#365ec9;
+    }
+
+    .form-box p{
+      margin:10px 0;
+      font-size:14px;
+      color:#555;
+    }
+
+    .social-icons{
+      display:flex;
+      justify-content:center;
+      margin-top:10px;
+      gap:15px;
+    }
+
+    .social-icons a{
+      width:35px;
+      height:35px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      border:1px solid #ccc;
+      border-radius:50%;
+      color:#333;
+      text-decoration:none;
+      transition:.3s;
+    }
+
+    .social-icons a:hover{
+      background:#4c7ef3;
+      color:#fff;
+      border-color:#4c7ef3;
+    }
+
+    /* posisi awal */
+    .register-box{
+      right:-50%;
+    }
+
+    /* jika aktif */
+    .container.active .overlay{
+      transform:translateX(100%);
+      border-radius:100px 0 0 100px;
+    }
+
+    .container.active .login-box{
+      right:100%;
+    }
+
+    .container.active .register-box{
+      right:0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="container">
+    <!-- Panel biru -->
+    <div class="overlay">
+      <h2>Hello, Welcome!</h2>
+      <p>Don't have an account?</p>
+      <button id="toggleBtn">Register</button>
+    </div>
+
+    <!-- Form Login -->
+    <div class="form-box login-box">
+      <h2>Login</h2>
+      <input type="text" placeholder="Username">
+      <input type="password" placeholder="Password">
+      <button>Login</button>
+      <p>Or login with</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-google"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- Form Register -->
+    <div class="form-box register-box">
+      <h2>Register</h2>
+      <input type="text" placeholder="Username">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+      <button>Register</button>
+      <p>Or sign up with</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-google"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+    const toggleBtn = document.getElementById("toggleBtn");
+    let showRegister = false;
+
+    toggleBtn.onclick = () => {
+      showRegister = !showRegister;
+      container.classList.toggle("active", showRegister);
+      toggleBtn.textContent = showRegister ? "Login" : "Register";
+    };
+  </script>
+</body>
+</html>
